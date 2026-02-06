@@ -1,0 +1,21 @@
+name: n8n-workbench
+
+networks:
+  n8n_n8n-internal:
+    external: true
+    name: n8n_n8n-internal
+
+services:
+  n8n-workbench:
+    container_name: n8n-workbench-container
+    image: n8n-workbench-image
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - POSTGRES_DB=n8n
+      - POSTGRES_USER=n8n
+      - POSTGRES_PASSWORD=changeme123
+      - POSTGRES_HOST=postgres
+    networks:
+      - n8n_n8n-internal
